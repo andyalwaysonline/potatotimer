@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技感番茄钟</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>POMODORO TIMER</h1>
+            <div class="subtitle">Focus . Achieve . Repeat</div>
+        </header>
+
+        <div class="timer-section">
+            <svg class="progress-ring" width="300" height="300">
+                <circle class="progress-ring__circle-bg" stroke="rgba(157, 78, 221, 0.2)" stroke-width="8" fill="transparent" r="140" cx="150" cy="150"/>
+                <circle class="progress-ring__circle" stroke="#e0aafe" stroke-width="8" fill="transparent" r="140" cx="150" cy="150"/>
+            </svg>
+            <div class="time-display" id="time-display">25:00</div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn primary-btn">START</button>
+            <button id="pause-btn" class="btn">PAUSE</button>
+            <button id="reset-btn" class="btn">RESET</button>
+        </div>
+
+        <div class="settings">
+            <label for="work-time">Work Time (min):</label>
+            <input type="number" id="work-time" value="25" min="1" max="120">
+            <button id="set-time-btn" class="btn small-btn">SET</button>
+        </div>
+
+        <div class="records-container">
+            <h3>SESSION RECORDS</h3>
+            <div class="pomodoro-count">Total: <span id="tomato-count">0</span></div>
+            <div class="tomato-container" id="tomato-container">
+                <!-- Tomatoes will be appended here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden audio element for the alarm -->
+    <audio id="alarm-sound">
+        <!-- Using a reliable free tone. In production, use a local asset -->
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
